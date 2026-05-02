@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # Main API service
+  api:
+    build: .
+    container_name: routeoptimizer-api
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - DEBUG=True
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+      - DATABASE_URL=postgresql://routeopt:routeopt123@postgres:5432/routeoptimizer
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - routeoptimizer-network
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    container_name: routeoptimizer-db
+    environment:
+      - POSTGRES_USER=routeopt
+      - POSTGRES_PASSWORD=routeopt123
+      - POSTGRES_DB=routeoptimizer
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - routeoptimizer-network
+
+  # Redis cache
+  redis:
+    image: redis:7-alpine
+    container_name: routeoptimizer-cache
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - routeoptimizer-network
+
+  # Streamlit dashboard (optional)
+  dashboard:
+    build: .
+    container_name: routeoptimizer-dashboard
+    command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - routeoptimizer-network
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  routeoptimizer-network:
+    driver: bridge
+
+# Made with Bob

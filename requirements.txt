@@ -1,0 +1,45 @@
+# Build tools
+setuptools>=68.0
+wheel
+
+# Core Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+
+# Optimization & Routing
+ortools>=9.12.4544
+numpy>=1.26.0
+scipy>=1.11.0
+
+# Geospatial & Mapping
+geopy>=2.4.0
+folium>=0.15.0
+shapely>=2.0.0
+
+# Real-time Data APIs
+googlemaps>=4.10.0
+requests>=2.31.0
+
+# Database (optional - for production use)
+# psycopg2-binary>=2.9.9  # Commented out - requires PostgreSQL
+# redis>=5.0.1  # Commented out - requires Redis server
+sqlalchemy>=2.0.0
+
+# AI/ML
+scikit-learn>=1.5.0
+pandas>=2.2.0
+
+# Visualization & Frontend
+plotly==5.18.0
+streamlit==1.30.0
+streamlit-folium==0.15.1
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
