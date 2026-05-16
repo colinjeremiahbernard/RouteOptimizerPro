@@ -25,27 +25,27 @@ def check_imports():
         'pytest': 'Pytest'
     }
     
-    print("🔍 Checking installed packages...\n")
+    print("Checking installed packages...\n")
     
     all_installed = True
     for module, name in packages.items():
         try:
             __import__(module)
-            print(f"✅ {name:20} - Installed")
+            print(f"[OK] {name:20} - Installed")
         except ImportError as e:
-            print(f"❌ {name:20} - Missing")
+            print(f"[MISSING] {name:20} - Missing")
             all_installed = False
     
     print("\n" + "="*50)
     
     if all_installed:
-        print("✅ All packages installed successfully!")
+        print("[SUCCESS] All packages installed successfully!")
         print("\nYou can now run:")
         print("  python main.py")
         print("  streamlit run dashboard.py")
         return 0
     else:
-        print("❌ Some packages are missing.")
+        print("[WARNING] Some packages are missing.")
         print("\nPlease run:")
         print("  pip install -r requirements.txt")
         return 1

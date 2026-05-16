@@ -21,6 +21,7 @@ shapely>=2.0.0
 # Real-time Data APIs
 googlemaps>=4.10.0
 requests>=2.31.0
+types-requests>=2.33.0
 
 # Database (optional - for production use)
 # psycopg2-binary>=2.9.9  # Commented out - requires PostgreSQL

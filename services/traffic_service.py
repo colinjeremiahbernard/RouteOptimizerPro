@@ -1,3 +1,4 @@
+# pylint: disable=broad-exception-caught
 """
 Real-time traffic integration service
 Fetches and processes traffic data from Google Maps API
@@ -57,7 +58,7 @@ class TrafficService:
             if departure_time is None:
                 departure_time = datetime.now()
             
-            directions = self.client.directions(
+            directions = self.client.directions( # type: ignore
                 origin=(origin.latitude, origin.longitude),
                 destination=(destination.latitude, destination.longitude),
                 mode="driving",

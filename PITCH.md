@@ -1,4 +1,4 @@
-# 🚚 RouteOptimizer Pro - Hackathon Pitch
+# 🚚 RouteOptimizer Pro - Project Overview
 
 ## The Problem 🔴
 

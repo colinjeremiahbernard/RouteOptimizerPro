@@ -87,7 +87,6 @@
 #### 9. Documentation
 - **README.md** - Project overview
 - **QUICKSTART.md** - Installation guide
-- **PITCH.md** - Hackathon presentation
 - **PROJECT_SUMMARY.md** - This file
 - Inline code documentation
 
